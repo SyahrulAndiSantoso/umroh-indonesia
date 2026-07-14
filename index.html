@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umroh Indonesia - Paket Umroh & Haji Resmi dan Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --red: #C8111A;
+  --red-dark: #A00E14;
+  --gold: #D4A843;
+  --dark: #1A1A1A;
+  --gray: #6B6B6B;
+  --light-gray: #F5F5F5;
+  --white: #FFFFFF;
+  --border: #E5E5E5;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--dark); overflow-x: hidden; scroll-behavior: smooth; }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--dark); font-weight: 700;
+}
+.nav-logo span { color: var(--red); }
+
+/* Hamburger toggle button */
+.nav-toggle {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--dark);
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.3s ease;
+}
+.nav-toggle.active {
+  transform: rotate(90deg);
+}
+
+/* Nav menu wrapper on mobile */
+.nav-menu {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 99;
+}
+.nav-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-links { display: flex; flex-direction: column; gap: 16px; list-style: none; }
+.nav-links a {
+  color: var(--dark); text-decoration: none;
+  font-size: 0.95rem; font-weight: 600; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-cta {
+  background: var(--red); color: var(--white);
+  padding: 12px 20px; border-radius: 6px;
+  text-decoration: none; font-size: 0.9rem; font-weight: 700;
+  text-align: center;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--red-dark); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('hero.png') center/cover no-repeat;
+  display: flex; align-items: center;
+  padding: 100px 20px 40px;
+}
+.hero-content { width: 100%; }
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--white); line-height: 1.25; margin-bottom: 18px;
+}
+.hero-content p {
+  color: rgba(255,255,255,0.9); font-size: 0.9rem;
+  line-height: 1.6; margin-bottom: 28px;
+}
+.hero-btns { display: flex; flex-direction: column; gap: 12px; }
+.btn-primary {
+  background: var(--red); color: var(--white);
+  padding: 13px 26px; border-radius: 7px;
+  text-decoration: none; font-weight: 700; font-size: 0.875rem;
+  text-align: center;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 13px 26px; border-radius: 7px;
+  border: 2px solid rgba(255,255,255,0.8);
+  text-decoration: none; font-weight: 700; font-size: 0.875rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+/* ── ABOUT ── */
+.about-section { padding: 50px 20px; background: var(--white); }
+.about-inner {
+  display: flex; flex-direction: column; gap: 32px;
+  max-width: 1200px; margin: 0 auto;
+}
+.about-img {
+  height: 260px; overflow: hidden;
+  position: relative; border-radius: 12px;
+}
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.section-tag {
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--red) !important; margin-bottom: 12px;
+}
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; line-height: 1.3;
+  margin-bottom: 16px; color: var(--dark);
+}
+.about-text p { color: var(--gray); line-height: 1.6; margin-bottom: 20px; font-size: 0.875rem; }
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.check-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; font-weight: 600; color: var(--dark);
+}
+.check-list li i { color: var(--red); }
+
+/* ── PACKAGES ── */
+.packages { background: var(--light-gray); padding: 50px 20px; }
+.section-header { text-align: center; margin-bottom: 32px; }
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; color: var(--dark); margin-top: 8px;
+}
+.pkg-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 20px; max-width: 1200px; margin: 0 auto;
+}
+.pkg-card {
+  background: var(--white); border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.pkg-card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(0,0,0,0.13); }
+.pkg-banner {
+  height: 250px; position: relative; overflow: hidden;
+}
+.pkg-banner img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+.pkg-banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(150,10,10,0.55) 0%, rgba(80,0,0,0.75) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.pkg-banner-text { text-align: center; }
+.promo-label {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  display: block; margin-bottom: 4px;
+}
+.pkg-banner-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem; font-weight: 800;
+  color: var(--white); line-height: 1.05;
+}
+.pkg-banner-text h3 span { color: var(--gold); }
+.pkg-prices { display: flex; gap: 5px; justify-content: center; margin-top: 9px; }
+.price-tag {
+  background: rgba(255,255,255,0.2); color: var(--white);
+  font-size: 0.68rem; font-weight: 700;
+  padding: 3px 7px; border-radius: 4px;
+}
+.pkg-body { padding: 18px 20px; }
+.pkg-type { font-size: 0.75rem; color: var(--gray); font-weight: 500; margin-bottom: 4px; }
+.pkg-price { font-size: 1.35rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+.pkg-price span { font-size: 0.72rem; font-weight: 400; color: var(--gray); }
+.pkg-features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.pkg-features li { font-size: 0.8rem; color: var(--gray); display: flex; align-items: center; gap: 7px; }
+.pkg-features li i { color: var(--red); font-size: 0.72rem; }
+.btn-detail {
+  display: block; width: 100%; text-align: center;
+  padding: 11px; border: 2px solid var(--red);
+  border-radius: 7px; background: var(--red); color: var(--white);
+  font-weight: 700; font-size: 0.85rem;
+  text-decoration: none; transition: all 0.2s;
+}
+
+/* ── FACILITIES ── */
+.facilities { padding: 50px 20px; background: var(--white); }
+.fac-inner { max-width: 1200px; margin: 0 auto; }
+.fac-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 20px; margin-top: 24px;
+}
+.fac-card {
+  text-align: center; padding: 28px 20px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.fac-card:hover { border-color: var(--red); box-shadow: 0 6px 22px rgba(200,17,26,0.08); }
+.fac-icon {
+  width: 58px; height: 58px;
+  background: rgba(200,17,26,0.08); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; color: var(--red); font-size: 1.4rem;
+}
+.fac-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 7px; }
+.fac-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(--light-gray); padding: 50px 20px; }
+.testi-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 20px; max-width: 1200px; margin: 0 auto;
+}
+.testi-card {
+  background: var(--white); border-radius: 12px;
+  padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.stars { color: #F59E0B; margin-bottom: 12px; font-size: 0.85rem; }
+.testi-text {
+  font-size: 0.85rem; color: var(--gray);
+  line-height: 1.7; margin-bottom: 18px; font-style: italic;
+}
+.testi-author { font-weight: 700; font-size: 0.85rem; color: var(--dark); }
+.testi-role { font-size: 0.75rem; color: var(--gray); margin-top: 2px; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--red); padding: 50px 20px; text-align: center;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; color: var(--white); margin-bottom: 12px;
+}
+.cta-banner p { color: rgba(255,255,255,0.85); margin-bottom: 24px; font-size: 0.875rem; }
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--white); color: var(--red);
+  padding: 14px 32px; border-radius: 8px;
+  font-weight: 700; font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(0,0,0,0.2); }
+.btn-wa i { font-size: 1.1rem; color: #25D366; }
+
+/* ── FOOTER ── */
+footer { background: #111; padding: 40px 20px 20px; color: rgba(255,255,255,0.7); }
+.footer-top {
+  display: grid; grid-template-columns: 1fr;
+  gap: 32px; padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand .nav-logo { font-size: 1.15rem; display: block; margin-bottom: 12px; }
+.footer-brand p { font-size: 0.8rem; line-height: 1.7; margin-bottom: 18px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,0.1); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 0.82rem;
+  text-decoration: none; transition: background 0.2s;
+}
+.footer-social a:hover { background: var(--red); }
+.footer-col h5 {
+  color: var(--white); font-size: 0.85rem; font-weight: 700;
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a {
+  color: rgba(255,255,255,0.6); font-size: 0.8rem;
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--white); }
+.contact-item {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-size: 0.8rem; margin-bottom: 9px;
+}
+.contact-item i { color: var(--red); margin-top: 2px; }
+.izin-box {
+  background: rgba(200,17,26,0.15);
+  border: 1px solid rgba(200,17,26,0.3);
+  border-radius: 8px; padding: 12px 14px;
+  font-size: 0.76rem; line-height: 1.6;
+}
+.izin-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+.footer-logo { color: var(--white) !important;}
+.footer-logo span { color: var(--red) !important; }
+.footer-bottom {
+  padding-top: 22px;
+  text-align: center; 
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── FLOATING BUTTON ── */
+.btn-float {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  z-index: 999;
+  background: var(--red);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 20px rgba(200,17,26,0.4);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-float:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); }
+
+/* Offset for fixed navbar on anchor scroll */
+#tentang-kami, #paket, #fasilitas, #daftar {
+  scroll-margin-top: 65px;
+}
+
+/* ── MEDIA QUERIES: TABLET (768px) ── */
+@media (min-width: 768px) {
+  /* Global styles */
+  .hero { padding: 100px 40px 60px; }
+  .about-section, .packages, .facilities, .testimonials, .cta-banner, footer {
+    padding: 60px 40px;
+  }
+  
+  /* Hero */
+  .hero-content h1 { font-size: 2.8rem; }
+  .hero-btns { flex-direction: row; }
+  .btn-primary, .btn-outline { width: auto; }
+  
+  /* About */
+  .about-img { height: 350px; }
+  .about-text h2 { font-size: 1.8rem; }
+  
+  /* Grids */
+  .pkg-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .pkg-banner { height: 280px; }
+  
+  .fac-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  
+  .testi-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .testi-card:last-child { grid-column: span 2; } /* Premium layout: last card spans full width when count is odd */
+  
+  .cta-banner h2 { font-size: 2rem; }
+  
+  /* Footer */
+  .footer-top { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  
+  .btn-float {
+    bottom: 28px; right: 28px;
+    padding: 13px 22px;
+    font-size: 0.875rem;
+  }
+}
+
+/* ── MEDIA QUERIES: LAPTOP/DESKTOP (1024px) ── */
+@media (min-width: 1024px) {
+  /* Navbar Reset */
+  nav { padding: 0 60px; }
+  .nav-toggle { display: none; }
+  .nav-menu {
+    position: static;
+    box-shadow: none;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    background: transparent;
+    z-index: auto;
+  }
+  .nav-links { flex-direction: row; gap: 28px; }
+  .nav-links a { font-size: 0.85rem; }
+  .nav-cta { padding: 8px 20px; font-size: 0.85rem; text-align: left; }
+  
+  /* Global styles */
+  .hero { padding: 0 60px; padding-top: 60px; }
+  .about-section { padding: 80px 60px; }
+  .packages, .facilities, .testimonials, .cta-banner { padding: 70px 60px; }
+  footer { padding: 55px 60px 26px; }
+  
+  /* Hero Content limit width */
+  .hero-content { max-width: 600px; }
+  .hero-content h1 { font-size: 3.2rem; }
+  .hero-content p { font-size: 0.95rem; margin-bottom: 32px; max-width: 460px; }
+  
+  /* About Layout Grid */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+  }
+  .about-img { height: 320px; }
+  .about-text h2 { font-size: 1.9rem; }
+  .about-text p { font-size: 0.9rem; }
+  .check-list li { font-size: 0.875rem; }
+  
+  /* Grids back to 3/4 columns */
+  .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pkg-banner { height: 350px; }
+  
+  .fac-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  
+  .testi-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testi-card:last-child { grid-column: auto; }
+  
+  .cta-banner h2 { font-size: 2.2rem; }
+  
+  /* Footer layout */
+  .footer-top { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 44px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Umroh<span>Indonesia</span></div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <i class="fas fa-bars"></i>
+  </button>
+  <div class="nav-menu" id="navMenu">
+    <ul class="nav-links">
+      <li><a href="#tentang-kami">Tentang Kami</a></li>
+      <li><a href="#paket">Paket</a></li>
+      <li><a href="#fasilitas">Fasilitas</a></li>
+    </ul>
+    <a href="#daftar" class="nav-cta">Daftar Sekarang</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Paket Umroh &amp; Haji Resmi dan Terpercaya</h1>
+    <p>Wujudkan niat suci Anda menuju Baitullah dengan pelayanan bimbingan ibadah yang sesuai Sunnah dan fasilitas kenyamanan terbaik.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Lihat Paket</a>
+      <a href="#" class="btn-outline">Konsultasi WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="tentang-kami" class="about-section">
+  <div class="about-inner">
+    <div class="about-img reveal">
+      <img src="tentang-kami.jpg" alt="Jamaah Umroh">
+    </div>
+    <div class="about-text reveal">
+      <p class="section-tag">Tentang Kami</p>
+      <h2>Pengalaman Lebih dari 10 Tahun Melayani Tamu Allah</h2>
+      <p>Kami berkomitmen memberikan pelayanan terbaik bagi para jamaah dalam menunaikan ibadah Umroh dan Haji. Dengan bimbingan yang sesuai tuntunan syariat dan fasilitas pendukung yang memadai, kami memastikan perjalanan Anda khusyuk dan nyaman.</p>
+      <ul class="check-list">
+        <li><i class="fas fa-check-circle"></i> Telah melayani 5.000+ jamaah dari seluruh Indonesia</li>
+        <li><i class="fas fa-check-circle"></i> Pembimbing Ibadah (Mutawwif) bersertifikat</li>
+        <li><i class="fas fa-check-circle"></i> Kepastian Jadwal Keberangkatan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="paket" class="packages">
+  <div class="section-header">
+    <p class="section-tag">Pilihan Paket</p>
+    <h2>Program Perjalanan Ibadah</h2>
+  </div>
+  <div class="pkg-grid">
+
+    <!-- Card 1 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+        <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+         <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+        <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+        <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+        <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="pkg-card reveal">
+      <div class="pkg-banner">
+        <img src="umroh-juni-umroh-akbar.jpg" alt="Umroh Reguler">
+      </div>
+      <div class="pkg-body">
+        <p class="pkg-type">Umroh Reguler</p>
+        <p class="pkg-price">Rp 28.5 Jt <span>/ orang</span></p>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> Hotel *4 Jarak Dekat</li>
+          <li><i class="fas fa-check"></i> Pesawat Saudi/Lion Air</li>
+          <li><i class="fas fa-check"></i> Free Air Zamzam 5L</li>
+        </ul>
+        <a href="#" class="btn-detail">Lihat Detail</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="fasilitas" class="facilities">
+  <div class="fac-inner">
+    <div class="section-header">
+      <p class="section-tag">Layanan Terbaik</p>
+      <h2>Fasilitas Kenyamanan Jamaah</h2>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-plane-departure"></i></div>
+        <h4>Tiket PP</h4>
+        <p>Penerbangan langsung maskapai bintang terbaik untuk kenyamanan Anda</p>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-hotel"></i></div>
+        <h4>Hotel 4*/5*</h4>
+        <p>Akomodasi berkualitas berdekatan dengan area Masjid</p>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-shield-alt"></i></div>
+        <h4>Visa &amp; Asuransi</h4>
+        <p>Pengurusan visa resmi dan asuransi perjalanan terjamin</p>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-utensils"></i></div>
+        <h4>Makan 3x Sehari</h4>
+        <p>Full board menu masakan Indonesia selama perjalanan</p>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-bus"></i></div>
+        <h4>Bus AC Terbaru</h4>
+        <p>Transportasi nyaman dengan armada modern berAC</p>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-icon"><i class="fas fa-user-tie"></i></div>
+        <h4>Mutawwif / Guide</h4>
+        <p>Pembimbing ibadah bersertifikasi dan berpengalaman</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <h2>Apa Kata Mereka?</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Alhamdulillah perjalanan sangat berkesan. Pembimbing sangat sabar menjelaskan rukun-rukun umroh. Hotelnya pun benar-benar dekat dengan masjid."</p>
+      <p class="testi-author">Bpk. Ahmad Subarjo</p>
+      <p class="testi-role">Jamaah Umroh Januari 2024</p>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Akomodasi Turki sangat luar biasa. Wisatanya tertata rapi dan tidak terburu-buru. Ibadah tetap jadi prioritas utama. Recommended!"</p>
+      <p class="testi-author">Ibu Siti Aminah</p>
+      <p class="testi-role">Jamaah Umroh Plus Turki 2023</p>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Pelayanan pendaftaran sangat mudah dan informatif. Semua janji fasilitas dipenuhi dengan baik saat di Tanah Suci. Terima kasih!"</p>
+      <p class="testi-author">Bpk. H. Mahmud</p>
+      <p class="testi-role">Jamaah Haji Khusus 2023</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="daftar" class="cta-banner">
+  <h2>Siap Berangkat Umroh?</h2>
+  <p>Konsultasikan rencana ibadah Anda dengan tim profesional kami<br>secara gratis. Dapatkan penawaran harga spesial.</p>
+  <a href="https://wa.me/6281234567890" class="btn-wa"> Hubungi via WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo footer-logo">Umroh<span>Indonesia</span></span>
+      <p>Penyelenggara Perjalanan Ibadah Umroh &amp; Haji terpercaya sejak 2013. Melayani jamaah dengan sepenuh hati dan berkomitmen kepada kualitas terbaik sesuai Sunnah.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Tautan Cepat</h5>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Pilihan Paket</a></li>
+        <li><a href="#">Jadwal Keberangkatan</a></li>
+        <li><a href="#">Ketentuan &amp; Syarat</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Kontak Kami</h5>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Jl. Ahmad Yani No. 123, Jakarta Selatan, Indonesia</span></div>
+      <div class="contact-item"><i class="fas fa-phone"></i><span>+62-21-5416-7890</span></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i><span>info@umrohindonesia.com</span></div>
+    </div>
+    <div class="footer-col">
+      <h5>Izin Resmi</h5>
+      <div class="izin-box">
+        <strong>No. 123 Tahun 2013</strong>
+        Izin resmi Kementerian Agama RI sebagai penyelenggara perjalanan ibadah Umroh &amp; Haji khusus.
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Umroh Indonesia. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTON -->
+<a href="#" class="btn-float">
+  <i class="fas fa-headset"></i> Hubungi Kami
+</a>
+
+<script>
+  // Mobile Navigation Toggle
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.querySelectorAll('.nav-menu a');
+  const toggleIcon = navToggle.querySelector('i');
+
+  function toggleNavbar() {
+    navMenu.classList.toggle('active');
+    navToggle.classList.toggle('active');
+    
+    // Change icon between bars and Xmark
+    if (navMenu.classList.contains('active')) {
+      toggleIcon.classList.remove('fa-bars');
+      toggleIcon.classList.add('fa-xmark');
+    } else {
+      toggleIcon.classList.remove('fa-xmark');
+      toggleIcon.classList.add('fa-bars');
+    }
+  }
+
+  navToggle.addEventListener('click', toggleNavbar);
+
+  // Close menu when a link is clicked
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (navMenu.classList.contains('active')) {
+        toggleNavbar();
+      }
+    });
+  });
+
+  // Scroll Reveal Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
